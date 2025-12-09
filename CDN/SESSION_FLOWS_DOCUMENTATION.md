@@ -36,7 +36,7 @@ GET /api/sessions
 ### Example Request
 
 ```bash
-curl -X GET "https://lb.video-crypt.com/api/sessions?videoId=123e4567-e89b-12d3-a456-426614174000&userId=user123" \
+curl -X GET "https://cdn-lb.video-crypt.com/api/sessions?videoId=123e4567-e89b-12d3-a456-426614174000&userId=user123" \
   -H "apiKey: your_api_key_here"
 ```
 
@@ -44,7 +44,7 @@ curl -X GET "https://lb.video-crypt.com/api/sessions?videoId=123e4567-e89b-12d3-
 
 ```json
 {
-  "urlToEdge": "https://edge1.video-crypt.com/player?userId=user123&subscriptionId=abc-def-ghi&sessionId=session-guid&videoId=123e4567-e89b-12d3-a456-426614174000&nonce=random-nonce&date=1234567890&signature=signed-data"
+  "urlToEdge": "https://edge-9.video-crypt.com/player?userId=user123&subscriptionId=abc-def-ghi&sessionId=session-guid&videoId=123e4567-e89b-12d3-a456-426614174000&nonce=random-nonce&date=1234567890&signature=signed-data"
 }
 ```
 
@@ -62,7 +62,7 @@ Client Application
     │      Header: apiKey: your_key
     │
     ├─> 2. Receive complete URL
-    │      { "urlToEdge": "https://edge1.video-crypt.com/player?..." }
+    │      { "urlToEdge": "https://edge-9.video-crypt.com/player?..." }
     │
     └─> 3. Redirect user to the URL
            Browser navigates to Edge player
@@ -96,7 +96,7 @@ GET /api/v2.0/sessions
 ### Example Request
 
 ```bash
-curl -X GET "https://lb.video-crypt.com/api/v2.0/sessions?videoId=123e4567-e89b-12d3-a456-426614174000&userId=user123" \
+curl -X GET "https://cdn-lb.video-crypt.com/api/v2.0/sessions?videoId=123e4567-e89b-12d3-a456-426614174000&userId=user123" \
   -H "apiKey: your_api_key_here"
 ```
 
@@ -104,7 +104,7 @@ curl -X GET "https://lb.video-crypt.com/api/v2.0/sessions?videoId=123e4567-e89b-
 
 ```json
 {
-  "edge": "https://edge1.video-crypt.com",
+  "edge": "https://edge-9.video-crypt.com",
   "videoId": "123e4567-e89b-12d3-a456-426614174000",
   "signature": "base64-encoded-signature",
   "userId": "user123",
@@ -163,7 +163,7 @@ GET {edge}/player?videoId={videoId}&userId={userId}&subscriptionId={subscription
 
 **Example:**
 ```
-https://edge1.video-crypt.com/player?videoId=123e4567-e89b-12d3-a456-426614174000&userId=user123&subscriptionId=abc-def&sessionId=session-guid&nonce=random-nonce&signature=base64-sig&date=1234567890
+https://edge-9.video-crypt.com/player?videoId=123e4567-e89b-12d3-a456-426614174000&userId=user123&subscriptionId=abc-def&sessionId=session-guid&nonce=random-nonce&signature=base64-sig&date=1234567890
 ```
 
 This loads the HTML player interface with embedded Shaka Player.
